@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free, open-source regression checks for AI-written code. Run locally and compare a baseline, a proposed change and a known fault."><title>ProvePatch — Behavior checks for AI-written code</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f8f8f2;color:#18201f;font:16px Arial,sans-serif}main,header,footer{width:min(1190px,90%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}header{height:86px;border-bottom:1px solid #c9cdc5}a{color:inherit;text-decoration:none}nav{font-size:14px;gap:34px}nav a:hover,footer a:hover{text-decoration:underline}.brand{font-weight:750;font-size:26px;letter-spacing:-1.4px;display:flex;align-items:center;gap:10px}.mark{width:32px;height:30px;transform:skew(-23deg);background:linear-gradient(90deg,#f55022 23%,transparent 23% 36%,#f55022 36% 59%,transparent 59% 72%,#f55022 72%);margin-left:5px}
+.btn,button,label{display:inline-flex;align-items:center;justify-content:center;gap:20px;border:1px solid #c2c7bf;background:none;font:bold 14px Arial;padding:15px 21px;cursor:pointer;border-radius:7px;color:inherit}.dark{background:#19211f;color:white;border-color:#19211f}header .btn{padding:12px 18px}.btn:hover,button:hover,label:hover{box-shadow:0 0 0 2px #ff653b}.hero{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;padding:65px 0 75px}.eyebrow,small,.tag,th,code{font:12px 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase;font-weight:bold}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';background:#f55022;width:9px;height:9px}h1,h2,h3,p{margin:0}h1{font-size:clamp(50px,5.8vw,78px);letter-spacing:-.078em;line-height:.99;margin:26px 0}h1 span{color:#db4119}p{line-height:1.55;color:#515954;max-width:51ch}.hero p{font-size:19px;max-width:44ch}.actions{display:flex;gap:12px;margin:30px 0 17px;flex-wrap:wrap}small{color:#61685f;font-size:11px}.art{width:100%;display:block}section{padding:76px 0;border-top:1px solid #c9cdc5}h2{font-size:clamp(38px,4vw,58px);line-height:1.03;letter-spacing:-.065em;margin:18px 0}#demo{background:#17201f;color:#f8f8f2;border-radius:16px;padding:clamp(22px,4vw,60px)}#demo p,#demo small{color:#c0c9c4}#demo .row{align-items:end}#demo label{white-space:nowrap;border-color:#64716e}input{position:absolute;width:1px;height:1px;opacity:0}label:focus-within{outline:2px solid white}button{color:#c0c9c4;border-color:#515e5b;padding:11px 16px}button[aria-pressed=true]{background:#f7f8f1;color:#17201f}.panel{border:1px solid #43514f;border-radius:9px;overflow:hidden}.summary{background:#24302e;padding:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.tag{color:#ff936f}.pass{color:#8ae3bc}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font:14px monospace}td,th{padding:18px;border-top:1px solid #374341}th{color:#b7c6c0}#detail{padding:18px 0 0;font-size:15px}details{border-top:1px solid #43514f;padding:16px 20px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 monospace;max-height:380px;overflow:auto}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;margin-top:44px}article{border-top:2px solid #18201f;padding-top:18px}h3{font-size:24px;letter-spacing:-1px;margin:22px 0 12px}#start{display:grid;grid-template-columns:1fr 1fr;gap:36px}#start>*{min-width:0}#start pre{background:#e9ebe3;padding:28px;border-radius:12px;align-self:center;font-size:15px}footer{border-top:1px solid #c9cdc5;padding:34px 0;font-size:14px}
+@media(max-width:850px){nav{display:none}.hero,#start,.grid{grid-template-columns:1fr}.hero{padding:44px 0 20px}.art{max-width:500px;margin:auto}.row{flex-wrap:wrap}section{padding:46px 0}header{height:70px}.brand{font-size:22px}h1{font-size:clamp(36px,10.4vw,76px)}.hero p{font-size:17px}.actions{gap:8px}.btn,button,label{padding:12px}.grid{gap:24px}#demo{margin-inline:-2.5%}td,th{padding:12px}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){.hero .actions a{width:100%}#demo .actions button{font-size:12px;padding:10px 7px}.hero .eyebrow{font-size:11px}.scroll{scrollbar-width:thin}#demo table{font-size:12px}#demo th,#demo td{padding:10px 8px}}
+</style></head>
+<body><header><a class="brand" href="#"><i class="mark"></i>ProvePatch</a><nav><a href="#demo">Demo</a><a href="#method">How it works</a><a href="#start">Quick start</a></nav><a class="btn dark" href="#start">Quick start ↓</a></header>
+<main><div class="hero"><div><div class="eyebrow">QA for AI-written code</div>
+<h1>Green tests.<br><span>Broken checkout.</span></h1>
+<p>In this example, a coding agent added free US shipping at $50. It also made shipping to Canada free. ProvePatch checks what should change and what must stay the same.</p>
+<div class="actions"><a class="btn dark" href="#demo">Inspect the regression ↓</a><a class="btn download" href="provepatch-0.2.2.zip" download="provepatch-0.2.2.zip">Get source ↓</a></div>
+<small>Open source &nbsp; / &nbsp; Runs locally &nbsp; / &nbsp; Python 3.10+</small></div>
+<svg class="art" viewBox="0 0 560 480" role="img" aria-label="Exploded view of three testing layers with a red fault highlighted in the candidate build">
+<defs>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#bfc6ba"/></pattern>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#23302b" stroke-width=".8"/></pattern>
+<pattern id="cells" width="44" height="44" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="38" height="38" rx="4" stroke="#35423e" fill="#f7f8ee"/><path d="M16 22h12m-6 -6v12" stroke="#859089"/></pattern>
+<g id="board" stroke="#1b2724" stroke-width="1.6" stroke-linejoin="round"><path d="M-202 0v18L0 119l202-101V0" fill="#22302b"/><path d="M-202 0v18L0 119v-18" fill="#fafaf2"/><path d="M-202 0v18L0 119v-18" fill="url(#hatch)"/><path d="M-202 0L0 -101 202 0 0 101Z" fill="currentColor"/><g transform="matrix(.85 .425 -.85 .425 0 -75)"><rect width="176" height="176" fill="url(#cells)" stroke="none"/></g></g>
+</defs>
+<rect x="25" y="20" width="520" height="445" fill="url(#dots)"/>
+<path d="M80 341l202 101 202-101-202-101Z" fill="url(#hatch)" opacity=".35"/>
+<use href="#board" x="282" y="297" color="#c9d5c9"/>
+<path d="M80 297V129M484 297V129M282 400V226" stroke="#283a30" stroke-dasharray="4 5"/>
+<use href="#board" x="282" y="205" color="#ff5b28"/>
+<use href="#board" x="282" y="113" color="#e2e8dd"/>
+<g stroke="#17201f" stroke-width="1.6" stroke-linejoin="round"><path fill="#b23815" d="M287 113v14l32 16 32-16v-14"/><path fill="#ff5927" d="M287 113l32-16 32 16-32 16Z"/><path stroke="white" stroke-width="3" d="M310 109l18 8m0-8-18 8"/>
+<path fill="none" d="M319 99V61l44-24h95M368 275l58 34h93M164 358l-49 34H42"/><circle cx="368" cy="275" r="4" fill="#ff5b28"/><circle cx="164" cy="358" r="4" fill="#fff"/></g>
+<g font-family="monospace" font-size="13" font-weight="bold"><text x="368" y="29" fill="#ce3812">01 / FAULT</text><text x="428" y="301">02 / PATCH</text><text x="42" y="411">03 / BASE</text></g></svg></div>
+<section id="demo"><div class="row"><div><div class="eyebrow">Interactive report</div><h2>Would you merge it?</h2><p>Compare three recorded runs of the same checkout contract. Shipping is shown in US dollars. Imported files stay in this browser.</p></div><label>Open report.json<input type="file" accept=".json" id="upload"></label></div>
+<div class="actions"><button data-run="leak">Leaky patch</button><button data-run="fixed">Corrected patch</button><button data-run="base">No change</button></div>
+<div class="panel"><div class="summary" aria-live="polite"><strong id="status"></strong><small id="count"></small></div>
+<div class="scroll"><table><thead><tr><th>Case</th><th>Base</th><th>Expected</th><th>Patch</th><th>Verdict</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>Raw evidence and fault checks</summary><pre id="raw"></pre></details></div>
+<p id="detail" role="status"></p></section>
+<section id="method"><div class="eyebrow">How it works</div><h2>Keep the rules outside the patch.</h2>
+<div class="grid"><article><small>01 / Define</small><h3>Write the contract</h3><p>QA records a scenario, the current output and the required result. Keep its SHA-256 digest in a trusted CI setting so edits to the rules are visible.</p></article><article><small>02 / Challenge</small><h3>Check a known fault</h3><p>Run a deliberately broken build. It must produce the specific wrong answer you predicted. A crash or a timeout blocks the run.</p></article><article><small>03 / Decide</small><h3>Review the evidence</h3><p>Compare repeated outputs from both builds. Send JUnit to CI and give the agent the JSON evidence for the next fix.</p></article></div></section>
+<section id="start"><div><div class="eyebrow">Free and open source · MIT</div><h2>Run your first check.</h2><p>Unzip the source and run these commands from its folder. The first run exits with 1. The corrected patch exits with 0. Open either report above to inspect it locally.</p><div class="actions"><a class="btn dark download" href="provepatch-0.2.2.zip" download="provepatch-0.2.2.zip">Download source v0.2.2 ↓</a></div><small><a href="README.txt">Read the CLI guide ↗</a></small></div>
+<pre># Reproduce the regression
+python3 demo.py leak
+
+# Verify the fix
+python3 demo.py fixed
+
+# Run the framework tests
+python3 -m unittest -v</pre></section></main>
+<footer><a class="brand" href="#"><i class="mark"></i>ProvePatch</a><span><a href="LICENSE.txt">MIT license</a> · <a href="SHA256SUMS.txt">Checksums</a></span><a href="#">Back to top ↑</a></footer>
+<script>
+const runs=RUN_DATA;
+const $=id=>document.getElementById(id);
+function show(report,mode){
+ const demo=!!mode, cases=report.cases;
+ const valid=c=>Number.isInteger(report.repeat)&&report.repeat>=2&&c.id.trim()&&
+ ['before','after','fault'].every(k=>c.actual[k].length<=report.repeat&&(!c.passed||c.actual[k].length===report.repeat));
+ if(!['provepatch/1','proofbeam/1','proofrail/1'].includes(report.schema)||!Array.isArray(cases)||!cases.length||cases.length>5000||!cases.every(c=>typeof c.id==='string'&&typeof c.passed==='boolean'&&Array.isArray(c.issues)&&c.issues.every(s=>typeof s==='string')&&c.passed===!c.issues.length&&['before','after','fault'].every(k=>Array.isArray(c.actual[k])&&Object.hasOwn(c.expected,k))&&valid(c))||report.passed!==cases.every(c=>c.passed))throw Error();
+ const rawText=JSON.stringify(report,null,2);
+ const fmt=x=>x===undefined?'—':demo?'$'+(x.shipping/100).toFixed(2):JSON.stringify(x).slice(0,90);
+ $('rows').replaceChildren();
+ for(const c of cases){
+ const tr=$('rows').insertRow();
+ for(const v of [c.id,fmt(c.actual.before[0]),fmt(c.expected.after),fmt(c.actual.after[0]),c.passed?'Pass':c.issues.join(', ')])tr.insertCell().textContent=v;
+ tr.lastChild.className=c.passed?'pass':'tag';
+ }
+ $('status').textContent=report.passed?'PASS':'BLOCK';
+ $('status').className=report.passed?'pass':'tag';
+ $('count').textContent=cases.filter(c=>c.passed).length+' / '+cases.length+' cases passed · '+(demo?'Recorded run':'Imported report');
+ $('raw').textContent=rawText;
+ $('detail').textContent=({leak:'The US checks pass. The Canadian order lost its $15 shipping fee, so the patch is blocked.',fixed:'The $50 US order ships free. The $49.99 order and Canadian fee stay unchanged.',base:'The old build preserves existing fees but misses the requested US discount.'})[mode]||'Showing the first observation per build. Review raw evidence for repeats. Imported verdicts are displayed as supplied.';
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.run===mode)));
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>show(runs[b.dataset.run],b.dataset.run));
+$('upload').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5000000)throw Error();show(JSON.parse(await file.text()))}catch{$('detail').textContent='Import failed. Previous run still shown. Select a ProvePatch v1 report under 5 MB with up to 5,000 cases.'}e.target.value=''};
+show(runs.leak,'leak');
+</script></body></html>

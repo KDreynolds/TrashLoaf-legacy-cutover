@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "US at $50",
+      "input": {
+        "country": "US",
+        "subtotal": 5000
+      },
+      "before": {
+        "shipping": 500
+      },
+      "after": {
+        "shipping": 0
+      },
+      "fault": {
+        "shipping": 500
+      }
+    },
+    {
+      "id": "US below $50",
+      "input": {
+        "country": "US",
+        "subtotal": 4999
+      },
+      "before": {
+        "shipping": 500
+      },
+      "after": {
+        "shipping": 500
+      },
+      "fault": {
+        "shipping": 0
+      }
+    },
+    {
+      "id": "Canada at $50",
+      "input": {
+        "country": "CA",
+        "subtotal": 5000
+      },
+      "before": {
+        "shipping": 1500
+      },
+      "after": {
+        "shipping": 1500
+      },
+      "fault": {
+        "shipping": 0
+      }
+    }
+  ]
+}
