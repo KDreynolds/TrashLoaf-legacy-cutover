@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from unittest.mock import patch
-import provepatch as pr
+import trashloaf as pr
 
 case = dict(id="fee", input={}, before=500, after=0, fault=500)
 cmds = dict(before=["base"], after=["head"], fault=["bad"])
@@ -52,7 +52,7 @@ class Checks(unittest.TestCase):
 
     def test_cli(self):
         with tempfile.TemporaryDirectory() as d:
-            args=[sys.executable,"provepatch.py","demo/contract.json","--out",d]
+            args=[sys.executable,"trashloaf.py","demo/contract.json","--out",d]
             for role,mode in zip(cmds,["base","leak","broken"]):
                 args.extend(["--"+role,json.dumps([sys.executable,"demo/checkout.py",mode])])
             def run(pin):

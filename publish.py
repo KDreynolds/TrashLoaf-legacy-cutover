@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-FILES = ('index.html','provepatch-0.2.2.zip','README.txt','LICENSE.txt','SHA256SUMS.txt')
+FILES = ('index.html','trashloaf-0.2.3.zip','README.txt','LICENSE.txt','SHA256SUMS.txt')
 
 # The server creates an exclusive directory and refuses any existing destination.
 REMOTE = """

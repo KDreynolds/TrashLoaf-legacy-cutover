@@ -6,7 +6,12 @@ const document={querySelectorAll:()=>buttons,getElementById:id=>nodes[id]??={
  insertRow(){const r={insertCell(){return this.lastChild={}}};this.rows.push(r);return r}
 }}
 const page=fs.readFileSync('public/index.html','utf8')
-for(const [,link] of page.matchAll(/href="([^"#]+)"/g))assert(fs.existsSync('public/'+link),link)
+const external=new Set(['https://github.com/KDreynolds/TrashLoaf','https://github.com/KDreynolds/TrashLoaf/issues'])
+for(const [,link] of page.matchAll(/href="([^"#]+)"/g)){
+ if(external.delete(link))continue
+ assert(fs.existsSync('public/'+link),link)
+}
+assert.equal(external.size,0,'GitHub source and feedback links are present')
 vm.runInNewContext(page.split('<script>')[1].split('</script>')[0],{document})
 async function load(text){
  await nodes.upload.onchange({target:{files:[{size:text.length,text:()=>text}]}})
@@ -22,7 +27,7 @@ async function load(text){
  await load(fixed)
  assert.equal(nodes.status.textContent,'PASS')
  const legacy=JSON.parse(fixed)
- for(const schema of ['proofbeam/1','proofrail/1']){
+ for(const schema of ['provepatch/1','proofbeam/1','proofrail/1']){
    legacy.schema=schema
    await load(JSON.stringify(legacy))
    assert.equal(nodes.status.textContent,'PASS')

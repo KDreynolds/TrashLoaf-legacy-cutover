@@ -1,8 +1,10 @@
-# ProvePatch 0.2.2
+# Trash Loaf 0.2.3
 
-Previously previewed as Proofrail and Proofbeam. The viewer still accepts both legacy v1 report formats. Update existing CLI invocations to `provepatch`; there is no PyPI release.
+[Try the interactive demo](https://home-base.tail092134.ts.net/trashloaf/) · [Report an issue](https://github.com/KDreynolds/TrashLoaf/issues)
 
-ProvePatch checks what a patch should change and what must stay the same. QA writes an independent contract. A CLI compares the previous build, the proposed build and an intentionally faulty control.
+This release renames the CLI to `trashloaf`. Existing contracts and their pins are unchanged. The report viewer also accepts v1 reports from earlier releases. If you install from the source archive, update your command and use `TRASHLOAF_PIN` in the README example. No PyPI release.
+
+Trash Loaf checks what a patch should change and what must stay the same. QA writes an independent contract. A CLI compares the previous build, the proposed build and an intentionally faulty control.
 
 ## Quick start
 
@@ -23,7 +25,7 @@ Start three disposable instances of a read-only price quote endpoint on localhos
 
 Copy demo/contract.json to quotes.json. Replace the examples with independently reviewed cases. Money is in cents in the demo. For every case specify a unique printable id, input, before, after and fault. Identical before and after values require preservation. Different values specify intended change. The fault is a predicted wrong result that must differ from after. In the demo the faulty variant reverses the free shipping decision. Run separate contracts for faults affecting different groups of cases. A control that merely returns a constant offers little evidence.
 
-After reviewing the file, compute its byte digest once with the following command and record the result as PROVEPATCH_PIN in trusted CI configuration.
+After reviewing the file, compute its byte digest once with the following command and record the result as TRASHLOAF_PIN in trusted CI configuration.
 
 ```sh
 python3 -c 'import hashlib;print(hashlib.sha256(open("quotes.json","rb").read()).hexdigest())'
@@ -32,7 +34,7 @@ python3 -c 'import hashlib;print(hashlib.sha256(open("quotes.json","rb").read())
 Run from the extracted directory with the reviewed file present.
 
 ```sh
-python3 provepatch.py quotes.json --pin "$PROVEPATCH_PIN" \
+python3 trashloaf.py quotes.json --pin "$TRASHLOAF_PIN" \
   --before '["python3","http_adapter.py","8101","/quote"]' \
   --after  '["python3","http_adapter.py","8102","/quote"]' \
   --fault  '["python3","http_adapter.py","8103","/quote"]' \
@@ -53,7 +55,7 @@ Give the coding agent a sanitized failing case, its input, expected output, obse
 
 ## Installation and development
 
-Run directly with Python. Optional installation in an active virtual environment with `python3 -m pip install .` adds the `provepatch` command. Keep the extracted source directory for demo fixtures and the HTTP adapter. No package registry release is required.
+Run directly with Python. Optional installation in an active virtual environment with `python3 -m pip install .` adds the `trashloaf` command. Keep the extracted source directory for demo fixtures and the HTTP adapter. No package registry release is required.
 
 Run `python3 build_site.py` to regenerate the website, downloads and checksums. Run `python3 -m http.server 8080 --bind 127.0.0.1 --directory public` for a local preview. See DEPLOY.md for deployment and rollback.
 
@@ -65,6 +67,6 @@ Released under the MIT License. See LICENSE.
 
 ## For coding agents
 
-Suggested rule for a project that has a reviewed ProvePatch contract:
+Suggested rule for a project that has a reviewed Trash Loaf contract:
 
-> Before marking a behavior fix complete, run the project’s ProvePatch check and link the report in the PR. Confirm the regression check catches the known-bad build and the patched build meets the contract. Do not change the contract or its pin to make the check pass. If no reviewed contract is configured, report that instead of claiming verification.
+> Before marking a behavior fix complete, run the project’s Trash Loaf check and link the report in the PR. Confirm the regression check catches the known-bad build and the patched build meets the contract. Do not change the contract or its pin to make the check pass. If no reviewed contract is configured, report that instead of claiming verification.

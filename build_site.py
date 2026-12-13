@@ -10,10 +10,10 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
-version = '0.2.2'
-archive = f'provepatch-{version}.zip'
+version = '0.2.3'
+archive = f'trashloaf-{version}.zip'
 files = ['.github/workflows/check.yml', '.gitignore', 'LICENSE', 'README.md', 'DEPLOY.md',
-         'pyproject.toml', 'provepatch.py', 'http_adapter.py', 'test_provepatch.py',
+         'pyproject.toml', 'trashloaf.py', 'http_adapter.py', 'test_trashloaf.py',
          'demo.py', 'demo/checkout.py', 'demo/contract.json', 'demo/pin',
          'build_site.py', 'site/index.html', 'test_site.js', 'publish.py', 'test_publish.py']
 out = ROOT / 'public'
@@ -21,7 +21,7 @@ out.mkdir(exist_ok=True)
 runs = {}
 with tempfile.TemporaryDirectory() as temp:
     for mode, expected in [('fixed', []), ('base', ['missing change']), ('leak', ['regression'])]:
-        args = [sys.executable,'provepatch.py','demo/contract.json','--pin',
+        args = [sys.executable,'trashloaf.py','demo/contract.json','--pin',
                 Path('demo/pin').read_text().strip(),'--out',temp]
         for role, variant in [('before','base'),('after',mode),('fault','broken')]:
             args.extend(['--'+role, json.dumps([sys.executable,'demo/checkout.py',variant])])
@@ -41,7 +41,7 @@ for src, dst in [('LICENSE','LICENSE.txt'),('README.md','README.txt')]:
     (out/dst).write_bytes(Path(src).read_bytes())
 with zipfile.ZipFile(out/archive,'w') as z:
     for name in files:
-        info = zipfile.ZipInfo('provepatch-'+version+'/'+name)
+        info = zipfile.ZipInfo('trashloaf-'+version+'/'+name)
         info.external_attr = 0o100644 << 16
         z.writestr(info,Path(name).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
 names = ['index.html', archive, 'LICENSE.txt', 'README.txt']

@@ -21,7 +21,7 @@ class Deployment(unittest.TestCase):
                 (folder/name).write_bytes(name.encode())
             (folder/'SHA256SUMS.txt').write_text(''.join(
                 hashlib.sha256(n.encode()).hexdigest()+'  '+n+'\n' for n in publish.FILES[:-1]))
-            dest=root/'provepatch'
+            dest=root/'trashloaf'
             actual_run=subprocess.run
             def local_ssh(args, input, check):
                 import shlex
@@ -34,12 +34,12 @@ class Deployment(unittest.TestCase):
                 th=threading.Thread(target=server.serve_forever,daemon=True)
                 th.start()
                 try:
-                    url=f'http://127.0.0.1:{server.server_port}/provepatch/'
+                    url=f'http://127.0.0.1:{server.server_port}/trashloaf/'
                     original=publish.verify
                     def local_verify(address,blobs):
                         original(url,blobs)
                     with patch.object(publish,'__file__',str(root/'publish.py')), patch.object(
-                        sys,'argv',['publish.py','droplet',str(dest),'https://example.org/provepatch/']), patch.object(
+                        sys,'argv',['publish.py','droplet',str(dest),'https://example.org/trashloaf/']), patch.object(
                         publish,'verify',local_verify), patch.object(publish.subprocess,'run',local_ssh):
                         publish.main()
                         self.assertEqual(sorted(p.name for p in dest.iterdir()),sorted(publish.FILES))

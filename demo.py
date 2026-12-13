@@ -9,7 +9,7 @@ if mode not in ("fixed", "leak", "base"):
     sys.exit("choose fixed, leak or base")
 def adapter(build):
     return json.dumps([sys.executable, "demo/checkout.py", build])
-sys.exit(subprocess.call([sys.executable, "provepatch.py", "demo/contract.json",
+sys.exit(subprocess.call([sys.executable, "trashloaf.py", "demo/contract.json",
                           "--pin", (root / "demo/pin").read_text().strip(),
                           "--before", adapter("base"), "--after", adapter(mode),
                           "--fault", adapter("broken")], cwd=root))

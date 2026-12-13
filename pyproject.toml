@@ -3,8 +3,8 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "provepatch"
-version = "0.2.2"
+name = "trashloaf"
+version = "0.2.3"
 description = "Compare observable behavior across a baseline, a patch and a known fault."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-provepatch = "provepatch:cli"
+trashloaf = "trashloaf:cli"
 
 [tool.setuptools]
-py-modules = ["provepatch"]
+py-modules = ["trashloaf"]

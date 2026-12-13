@@ -1,4 +1,4 @@
-"""ProvePatch 0.2.2 • independent behavioral checks for two builds."""
+"""Trash Loaf 0.2.3 • independent behavioral checks for two builds."""
 import argparse
 import hashlib
 import json
@@ -114,7 +114,7 @@ def command(raw):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--version", action="version", version="ProvePatch 0.2.2")
+    p.add_argument("--version", action="version", version="Trash Loaf 0.2.3")
     p.add_argument("policy", type=Path)
     for role in ("before", "after", "fault"):
         p.add_argument("--" + role, required=True, type=command, metavar='JSON_ARGV')
@@ -136,10 +136,10 @@ def main():
     started = time.time()
     rows = [evaluate(c, commands, a.repeat, a.timeout) for c in policy["cases"]]
     failures = sum(not r["passed"] for r in rows)
-    report = dict(schema="provepatch/1", policy=a.pin, started=started, repeat=a.repeat,
+    report = dict(schema="trashloaf/1", policy=a.pin, started=started, repeat=a.repeat,
                   commandHashes={k:digest(canonical(v).encode()) for k,v in commands.items()},
                   passed=not failures, cases=rows)
-    suite = ET.Element("testsuite", name="ProvePatch", tests=str(len(rows)), failures=str(failures))
+    suite = ET.Element("testsuite", name="Trash Loaf", tests=str(len(rows)), failures=str(failures))
     for row in rows:
         print("PASS" if row["passed"] else "BLOCK", row["id"], ", ".join(row["issues"]))
         node = ET.SubElement(suite, "testcase", name=row["id"], classname=row["kind"])
@@ -155,7 +155,7 @@ def cli():
     try:
         return main()
     except (OSError, ValueError, RecursionError) as exc:
-        print("ProvePatch:", exc, file=sys.stderr)
+        print("Trash Loaf:", exc, file=sys.stderr)
         return 2
 
 

@@ -1,4 +1,4 @@
-name: Check ProvePatch
+name: Check Trash Loaf
 on: [push, pull_request]
 permissions:
   contents: read
