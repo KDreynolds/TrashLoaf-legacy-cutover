@@ -1,6 +1,6 @@
 # Trash Loaf 0.2.3
 
-[Try the interactive demo](https://home-base.tail092134.ts.net/trashloaf/) · [Report an issue](https://github.com/KDreynolds/TrashLoaf/issues)
+[Try the interactive demo](https://trashloaf.dev/) · [Report an issue](https://github.com/KDreynolds/TrashLoaf/issues)
 
 This release renames the CLI to `trashloaf`. Existing contracts and their pins are unchanged. The report viewer also accepts v1 reports from earlier releases. If you install from the source archive, update your command and use `TRASHLOAF_PIN` in the README example. No PyPI release.
 
